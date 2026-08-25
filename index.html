@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .search {
+            padding: 14px;
+            width: 300px;
+            max-width: 80%;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .section {
+            padding: 50px 8%;
+        }
+
+        .section h2 {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .book {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .book .emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .book h3 {
+            margin-bottom: 10px;
+        }
+
+        .book p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .subjects {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .subject {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .offer {
+            background: #dbeafe;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>StudyHub 📚</h1>
+
+        <nav>
+            <a href="#books">Books</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#offer">Offer a Book</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <h2>Study Smarter. Learn More.</h2>
+
+        <p>
+            Find books, study resources and useful materials for your education.
+        </p>
+
+        <input
+            class="search"
+            type="text"
+            placeholder="Search for a book..."
+            onkeyup="searchBooks()"
+        >
+
+    </section>
+
+
+    <!-- BOOKS -->
+    <section class="section" id="books">
+
+        <h2>📚 Popular Books</h2>
+
+        <div class="books">
+
+            <div class="book">
+                <div class="emoji">📐</div>
+
+                <h3>Mathematics</h3>
+
+                <p>Advanced Mathematics Study Guide</p>
+
+                <div class="price">$10</div>
+
+                <button onclick="buyBook('Mathematics')">
+                    View Book
+                </button>
+            </div>
+
+
+            <div class="book">
+                <div class="emoji">⚛️</div>
+
+                <h3>Physics</h3>
+
+                <p>Physics Fundamentals</p>
+
+                <div class="price">$12</div>
+
+                <button onclick="buyBook('Physics')">
+                    View Book
+                </button>
+            </div>
+
+
+            <div class="book">
+                <div class="emoji">🧪</div>
+
+                <h3>Chemistry</h3>
+
+                <p>Chemistry Exam Preparation</p>
+
+                <div class="price">$9</div>
+
+                <button onclick="buyBook('Chemistry')">
+                    View Book
+                </button>
+            </div>
+
+
+            <div class="book">
+                <div class="emoji">📖</div>
+
+                <h3>English</h3>
+
+                <p>English Grammar & Vocabulary</p>
+
+                <div class="price">$8</div>
+
+                <button onclick="buyBook('English')">
+                    View Book
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUBJECTS -->
+    <section class="section" id="subjects">
+
+        <h2>🎓 Subjects</h2>
+
+        <div class="subjects">
+
+            <div class="subject">📐 Mathematics</div>
+            <div class="subject">⚛️ Physics</div>
+            <div class="subject">🧪 Chemistry</div>
+            <div class="subject">💻 Computer Science</div>
+            <div class="subject">🌎 Geography</div>
+            <div class="subject">📖 English</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFER BOOK -->
+    <section class="offer" id="offer">
+
+        <h2>📚 Have a Book You Don't Need?</h2>
+
+        <p>
+            Offer your old books to other students and help them learn.
+        </p>
+
+        <br>
+
+        <button onclick="offerBook()">
+            Offer My Book
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 StudyHub | Learn • Share • Grow</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function buyBook(bookName) {
+            alert(
+                "You selected the " +
+                bookName +
+                " book!"
+            );
+        }
+
+
+        function offerBook() {
+
+            let name = prompt("What is the name of your book?");
+
+            if (name) {
+
+                alert(
+                    "Your book '" +
+                    name +
+                    "' has been submitted!"
+                );
+
+            }
+
+        }
+
+
+        function searchBooks() {
+
+            let search =
+                document.querySelector(".search").value.toLowerCase();
+
+            let books =
+                document.querySelectorAll(".book");
+
+            books.forEach(function(book) {
+
+                let text =
+                    book.innerText.toLowerCase();
+
+                if (text.includes(search)) {
+                    book.style.display = "block";
+                } else {
+                    book.style.display = "none";
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
